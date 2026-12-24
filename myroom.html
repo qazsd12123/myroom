@@ -319,8 +319,10 @@ let jn=0;const jsonp=(u,sig)=>new Promise((yes,no)=>{const n='mr_cb'+(++jn),e=do
 const FIND={
 async book(q,signal){const j=await get('https://dapi.kakao.com/v3/search/book?'+qs({query:q,size:10}),{signal,headers:{Authorization:'KakaoAK '+K('kakao')}});
  return j.documents.map(d=>{let big='';try{big=new URL(d.thumbnail).searchParams.get('fname')||''}catch{}return{title:d.title,by:(d.authors||[]).join(', '),year:(d.datetime||'').slice(0,4),note:d.publisher,cover:ok(big.replace(/^http:/,'https:'))||ok(d.thumbnail),alt:ok(d.thumbnail)}})},
-async music(q,signal){const j=await jsonp('https://itunes.apple.com/search?'+qs({term:q,country:'KR',lang:'ko_kr',media:'music',entity:'song',limit:12}),signal);
- return j.results.filter(d=>d.trackName).map(d=>({title:d.trackName,by:d.artistName,year:(d.releaseDate||'').slice(0,4),note:d.collectionName,cover:ok((d.artworkUrl100||'').replace(/\d+x\d+bb/,'600x600bb')),alt:ok(d.artworkUrl100)}))},
+async music(q,signal){const I='https://itunes.apple.com/',j=await jsonp(I+'search?'+qs({term:q,country:'US',media:'music',entity:'song',limit:12}),signal);
+ const L=(j.results||[]).filter(d=>d.trackName),k={};
+ if(L.length)try{const r=await jsonp(I+'lookup?'+qs({id:L.map(d=>d.trackId).join(','),country:'KR'}),signal);for(const d of r.results||[])k[d.trackId]=d}catch(e){if(e?.name==='AbortError')throw e}
+ return L.map(d=>({title:k[d.trackId]?.trackName||d.trackName,by:k[d.trackId]?.artistName||d.artistName,year:(d.releaseDate||'').slice(0,4),note:d.collectionName,cover:ok((d.artworkUrl100||'').replace(/\d+x\d+bb/,'600x600bb')),alt:ok(d.artworkUrl100)}))},
 async film(q,signal){const key=K('tmdb');
  if(key){const j=await get('https://api.themoviedb.org/3/search/movie?'+qs({api_key:key,language:'ko-KR',query:q}),{signal});return j.results.slice(0,8).map(d=>({title:d.title,by:'',year:(d.release_date||'').slice(0,4),note:d.original_title!==d.title?d.original_title:'',cover:d.poster_path?'https://image.tmdb.org/t/p/w500'+d.poster_path:'',tmdb:d.id}))}
  const W=l=>`https://${l}.wikipedia.org/w/api.php?`;
