@@ -36,6 +36,7 @@ nav .b{background:none;border-color:transparent}
 .sw{gap:9px}.sw i{width:34px;height:20px;border-radius:20px;background:var(--line);position:relative;transition:.2s}.sw i::after{content:"";position:absolute;inset:3px auto 3px 3px;width:14px;border-radius:50%;background:var(--card);transition:.2s}
 .sw[aria-checked=true] i{background:var(--acc)}.sw[aria-checked=true] i::after{transform:translateX(14px)}
 #note{background:var(--ink);color:var(--bg);font-size:15px}#note .w{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-block:8px}#note button{background:none;border:0;text-decoration:underline;cursor:pointer;min-height:44px;color:inherit}
+[data-see] :is(#add,#deco,#ved,#vdl,.own,[data-add],[data-mk],[data-rmy]){display:none!important}
 </style>
 <header><div class="w">
 <h1 id="name">나만의 방</h1>
@@ -205,14 +206,15 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;max
 <strong>강아지</strong><div class="picks" id="pk-dog"></div>
 <strong>화분</strong><div class="picks" id="pk-plant"></div>
 <label class="f">방 이름<input id="rname" maxlength="20"></label>
-<div><button class="b p" id="sopen">핸드폰과 함께 쓰기</button></div>
+<div class="row"><button class="b p" id="sopen">핸드폰과 함께 쓰기</button><button class="b p" id="vopen">구경 링크 만들기</button></div>
 <label class="f">카카오 REST API 키 (책 표지)<input data-key="kakao" id="k2" autocomplete="off" spellcheck="false"></label>
 <label class="f">TMDB API 키 (선택, 영화 포스터를 더 크고 넓게 찾기)<input data-key="tmdb" id="k3" autocomplete="off" spellcheck="false"></label>
-<div class="res"><strong>새 버전</strong><p class="sub">고친 내용이 안 보이면 눌러 주세요. 기록은 그대로 있어요. 지금 버전: 12월 24일 전시</p><div><button class="b" id="fresh">새 버전으로 다시 열기</button></div><strong>기록 백업</strong><p class="sub">기록을 파일로 받아 두면 지워져도 되돌릴 수 있어요.</p><div class="row"><button class="b" id="bout">백업 파일 받기</button><button class="b" id="bin">백업 불러오기</button><input type="file" id="binf" accept=".json,application/json" hidden></div></div></div></dialog>
+<div class="res"><strong>새 버전</strong><p class="sub">고친 내용이 안 보이면 눌러 주세요. 기록은 그대로 있어요. 지금 버전: 12월 24일 구경</p><div><button class="b" id="fresh">새 버전으로 다시 열기</button></div><strong>기록 백업</strong><p class="sub">기록을 파일로 받아 두면 지워져도 되돌릴 수 있어요.</p><div class="row"><button class="b" id="bout">백업 파일 받기</button><button class="b" id="bin">백업 불러오기</button><input type="file" id="binf" accept=".json,application/json" hidden></div></div></div></dialog>
 <dialog id="dyear" aria-label="방 만들기"><form class="dl" id="yform" novalidate><div class="top"><h3>방 만들기</h3><button type="button" class="b" data-close>닫기</button></div>
 <p class="sub">예전에 읽고 듣고 본 것을 모아 둘 연도를 골라 주세요.</p><div class="row" id="ypk"></div>
 <label class="f">다른 해<input id="yin" inputmode="numeric" maxlength="4" placeholder="예: 2015" autocomplete="off"></label>
 <div class="row"><button class="b p">이 해의 방 만들기</button><span class="sub" id="yerr" role="alert"></span></div></form></dialog>
+<dialog id="dshare" aria-label="구경 링크"><div class="dl"><div class="top"><h3>구경 링크</h3><button class="b" data-close>닫기</button></div><div class="res" id="vbox" style="gap:14px"></div><p class="sub" id="vmsg" role="status"></p></div></dialog>
 <dialog id="dsync" aria-label="핸드폰과 함께 쓰기"><div class="dl"><div class="top"><h3>핸드폰과 함께 쓰기</h3><button class="b" data-close>닫기</button></div><div class="res" id="sbox" style="gap:14px"></div><p class="sub" id="smsg" role="status"></p></div></dialog>
 <div id="yt" hidden><div class="top"><strong id="ytt"></strong><button class="b" id="ytx">닫기</button></div><div id="ytf"></div></div>
 <div id="toast" role="status" hidden></div>
@@ -2542,7 +2544,8 @@ const demo=[
 
 let items=[],loaded=false,isDemo=false,taste=false,year=Y,tyear=0,sort='date',find='',room='room',playing='';
 let S={mood:'cozy',lamp:true,bk:'face',lib:'face',name:'나만의 방',cat:'cheese',dog:'none',plant:'leaf'};
-try{Object.assign(S,JSON.parse(localStorage['myroom-set']||'{}'))}catch{}
+const SEE=new URLSearchParams(location.search).get('see');if(SEE!==null)document.documentElement.dataset.see='1';
+if(SEE===null)try{Object.assign(S,JSON.parse(localStorage['myroom-set']||'{}'))}catch{}
 const src=()=>isDemo?demo:items;
 const pool=t=>src().filter(i=>(!t||i.type===t)&&(taste?i.rating>=4&&(!tyear||yearOf(i)===tyear):!year||yearOf(i)===year)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.at||0)-(a.at||0));
 const yrs=l=>[...new Set((Array.isArray(l)?l:[]).map(Number).filter(y=>y>=1900&&y<=Y))].sort((a,b)=>b-a),dayOf=i=>i.yo?yearOf(i)+'년':i.date;
@@ -2615,7 +2618,7 @@ const WIN=`<g><rect x="446" y="374" width="200" height="196" rx="${mod?3:10}" fi
 
 /* 화면 */
 const yearBar=()=>{const v=taste?tyear:year;return `<div class="scroll" role="group" aria-label="연도">${[...years(),0].map(y=>`<button class="b" data-y="${y}" aria-pressed="${v===y}">${y||'전체'}</button>`).join('')}${taste?'':'<button class="b mk" data-mk>＋ 방 만들기</button>'}</div>`};
-const emptyBox=(t)=>`<div class="empty"><p>${taste?'4점 이상 준 기록이 아직 없어요.':t?`아직 ${T[t].n} 기록이 없어요.`:'아직 비어 있는 방이에요. 첫 기록을 남겨 보세요.'}</p><div class="row"><button class="b p" data-add="${t||'book'}">${T[t||'book'].add}</button>${!items.length&&!isDemo?'<button class="b" data-demo>예시로 채워 보기</button>':''}</div></div>`;
+const emptyBox=(t)=>`<div class="empty"><p>${taste?'4점 이상 준 기록이 아직 없어요.':t?`아직 ${T[t].n} 기록이 없어요.`:SEE!==null?'아직 비어 있는 방이에요.':'아직 비어 있는 방이에요. 첫 기록을 남겨 보세요.'}</p><div class="row own"><button class="b p" data-add="${t||'book'}">${T[t||'book'].add}</button>${!items.length&&!isDemo?'<button class="b" data-demo>예시로 채워 보기</button>':''}</div></div>`;
 const where=()=>taste?(tyear?tyear+'년의 취향':'내 취향'):year?year+'년':'모든 해';
 const quotes=l=>l.flatMap(i=>(i.quotes||[]).map(q=>({q,i})));
 function home(){const L=pool(),Q=quotes(L);let h=`<div class="bar"><div><h2>${taste?'취향의 방':where()==='모든 해'?'지금까지의 방':where()+'의 방'}</h2><p class="sub">${taste?'4점 이상 준 것만 모았어요. ':''}${types.map(t=>`${T[t].n} ${L.filter(i=>i.type===t).length}${T[t].u}`).join(', ')}</p></div>${yearBar()}</div>`;
@@ -2643,12 +2646,12 @@ function render(){theme();$('taste').setAttribute('aria-checked',taste);
  if(!loaded&&!isDemo)$('main').innerHTML='<p class="sub">방을 여는 중이에요…</p>';else $('main').innerHTML=t?roomV(t):room==='years'?yearsV():home();
  note()}
 let warn='';
-function note(){const m=isDemo?'예시로 채운 방이에요. 저장되지 않아요.':warn;$('note').hidden=!m;$('notet').textContent=m;$('noteb').hidden=!isDemo;$('noteb').textContent='예시 치우기'}
+function note(){const m=SEE!==null?(warn||'구경하는 방이에요. 보기만 할 수 있어요.'):isDemo?'예시로 채운 방이에요. 저장되지 않아요.':warn;$('note').hidden=!m;$('notet').textContent=m;$('noteb').hidden=!isDemo;$('noteb').textContent='예시 치우기'}
 function route(){const h=location.hash.slice(1);room=['room','library','music','cinema','years'].includes(h)?h:'room';find='';render();scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* 설정 저장 */
-function setS(o){Object.assign(S,o,{up:Date.now()});later();try{localStorage['myroom-set']=JSON.stringify(S)}catch{}}
+function setS(o){if(SEE!==null){Object.assign(S,o);return}Object.assign(S,o,{up:Date.now()});later();try{localStorage['myroom-set']=JSON.stringify(S)}catch{}}
 const petT=new WeakMap(),pet=c=>{if(!c)return;if(!c.classList.contains('awake')){c.classList.remove('stir');void c.getBoundingClientRect();c.classList.add('stir');clearTimeout(petT.get(c));petT.set(c,setTimeout(()=>c.classList.remove('stir'),1400));return}c.classList.remove('pet');void c.getBoundingClientRect();c.classList.add('pet');clearTimeout(petT.get(c));petT.set(c,setTimeout(()=>c.classList.remove('pet'),c.classList.contains('dog')?6000:5200))};
 const lamp=()=>{setS({lamp:!S.lamp});render()};
 $('lamp').onclick=lamp;
@@ -2659,7 +2662,7 @@ const drawM=()=>$('moods').innerHTML=[['cozy','코지'],['modern','모던']].map
 const NONE='<svg viewBox="0 0 80 80"><path d="M28 28l24 24M52 28L28 52" stroke="var(--sub)" stroke-width="4" stroke-linecap="round"/></svg>',KIND={cat:CATN,dog:DOGN,plant:PLANTN};
 const drawP=()=>{for(const k in KIND)$('pk-'+k).innerHTML=['none',...Object.keys(KIND[k])].map(v=>`<button data-v="${v}" aria-pressed="${v==='none'?!Object.hasOwn(KIND[k],S[k]):S[k]===v}">${v==='none'?NONE:k==='plant'?`<svg viewBox="-70 -180 140 184">${PLANT[v]}</svg>`:PETI[v]}${v==='none'?'안 넣기':KIND[k][v]}</button>`).join('')};
 for(const k in KIND)$('pk-'+k).onclick=e=>{const b=e.target.closest('[data-v]');if(b){setS({[k]:b.dataset.v});drawP();render()}};
-function openYear(){const h=years();$('ypk').innerHTML=Array.from({length:10},(_,i)=>Y-1-i).filter(y=>!h.includes(y)).map(y=>`<button type="button" class="b" data-ny="${y}">${y}</button>`).join('');$('yin').value='';$('yerr').textContent='';$('dyear').showModal()}
+function openYear(){if(SEE!==null)return;const h=years();$('ypk').innerHTML=Array.from({length:10},(_,i)=>Y-1-i).filter(y=>!h.includes(y)).map(y=>`<button type="button" class="b" data-ny="${y}">${y}</button>`).join('');$('yin').value='';$('yerr').textContent='';$('dyear').showModal()}
 function makeYear(y){if(!(y>=1900&&y<=Y)){$('yerr').textContent=`1900년부터 ${Y}년 사이로 적어 주세요.`;$('yin').focus();return}
  const had=years().includes(y);if(!had)setS({yrs:yrs([...(S.yrs||[]),y])});taste=false;year=y;$('dyear').close();if(room==='years')location.hash='room';render();toast(had?y+'년 방이 이미 있어서 열었어요.':y+'년 방을 만들었어요. 이제 기록을 넣어 보세요.')}
 $('ypk').onclick=e=>{const b=e.target.closest('[data-ny]');if(b)makeYear(+b.dataset.ny)};$('yform').onsubmit=e=>{e.preventDefault();makeYear(+$('yin').value.trim())};
@@ -2686,8 +2689,8 @@ $('scene').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('#d
 $('main').addEventListener('input',e=>{const t=types.find(t=>T[t].hash===room);if(e.target.id==='find'){find=e.target.value;$('body').innerHTML=body(t)}if(e.target.id==='srt'){sort=e.target.value;$('body').innerHTML=body(t)}});
 
 let gone={};try{gone=JSON.parse(localStorage['myroom-gone']||'{}')||{}}catch{}
-const put=l=>{localStorage['myroom-items']=JSON.stringify(l);items=l},keep=l=>{put(l);later()};
-const drop=id=>{gone[id]=Date.now();localStorage['myroom-gone']=JSON.stringify(gone);keep(items.filter(i=>i.id!==id))};
+const put=l=>{if(SEE!==null)return;localStorage['myroom-items']=JSON.stringify(l);items=l},keep=l=>{put(l);later()};
+const drop=id=>{if(SEE!==null)return;gone[id]=Date.now();localStorage['myroom-gone']=JSON.stringify(gone);keep(items.filter(i=>i.id!==id))};
 const clean=l=>(Array.isArray(l)?l:[]).filter(i=>i&&T[i.type]&&i.title&&i.id).map(i=>({...i,id:String(i.id),title:String(i.title),by:String(i.by||''),date:String(i.date||''),rating:+i.rating||0,up:+i.up||+i.at||1,quotes:(Array.isArray(i.quotes)?i.quotes:[]).map(String)}));
 const read=()=>{items=clean(JSON.parse(localStorage['myroom-items']||'[]'))};
 addEventListener('storage',e=>{if(e.key==='myroom-items'){try{read();render()}catch{}}});
@@ -2708,7 +2711,7 @@ function openView(id){const it=src().find(i=>i.id===id);if(!it)return;const t=T[
 let D=null,mtab='album';
 const tabs=()=>{const m=D.type==='music';$('ftab').hidden=!m;$('fmus').hidden=!m||mtab!=='tube';document.querySelectorAll('#ftab [data-m]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===mtab);if(b.dataset.m==='tube')b.textContent=yt(D.link)?'유튜브 (연결됨)':'유튜브'})};
 const fields={ft:'title',fb:'by',fd:'date',fy:'year',fl:'link',fk:'kind',fo:'line'};
-function openForm(type,it){if(isDemo){isDemo=false;render()}
+function openForm(type,it){if(SEE!==null)return;if(isDemo){isDemo=false;render()}
  D=it?{...it,quotes:[...(it.quotes||[]),...((it.quotes||[]).length?[]:[''])],blob:null}:{type,title:'',by:'',date:year&&year!==Y&&!taste?year+'-01-01':today(),yo:!!(year&&year!==Y&&!taste),year:'',link:'',kind:'',line:'',rating:0,quotes:[''],face:false,color:'',cover:'',blob:null};
  mtab='album';$('fres').innerHTML='';$('fst').textContent='';$('fq').value=$('fqa').value='';fill();$('dform').showModal()}
 function fill(){const t=T[D.type];$('ftitle').textContent=D.id?'기록 고치기':'기록하기';
@@ -2836,7 +2839,7 @@ const mark=n=>{playing=n;$('scene').classList.toggle('playing',!!n)};
 function halt(){$('ytf').innerHTML='';$('yt').hidden=true;mark('')}
 
 /* 기기 맞추기: 내 GitHub의 비공개 gist */
-const FILE='myroom-data.json',LS=(k,v)=>{try{if(v===undefined)return localStorage['myroom-'+k]||'';if(v===null)delete localStorage['myroom-'+k];else localStorage['myroom-'+k]=v}catch{return''}};
+const FILE='myroom-data.json',LS=(k,v)=>{if(SEE!==null)return'';try{if(v===undefined)return localStorage['myroom-'+k]||'';if(v===null)delete localStorage['myroom-'+k];else localStorage['myroom-'+k]=v}catch{return''}};
 const gh=async(p,o={},t=LS('gh'))=>{const x=await fetch(p.startsWith('https:')?p:'https://api.github.com'+p,{...o,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+t}});if(!x.ok)throw{status:x.status};return x.json()};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),by=l=>[...l].sort((a,b)=>a.id<b.id?-1:1);
 let syncing=null,again=false,lt=0;
@@ -2848,6 +2851,7 @@ async function remote(){let id=LS('gist'),g=null;
  if(!id){const l=await gh('/gists?per_page=100'),f=l.filter(x=>x.files[FILE]).sort((a,b)=>a.created_at<b.created_at?-1:1)[0];g=f?await gh('/gists/'+f.id):null}
  if(!g)return null;LS('gist',g.id);const f=g.files[FILE];if(!f)return{};
  const t=f.truncated?await(await fetch(f.raw_url,{cache:'no-store'})).text():f.content;return JSON.parse(t)}
+const pickS=rs=>({mood:rs.mood==='modern'?'modern':'cozy',lamp:rs.lamp!==false,bk:rs.bk==='spine'?'spine':'face',lib:rs.lib==='spine'?'spine':'face',name:String(rs.name||'나만의 방').slice(0,20),cat:pick(CATN,rs.cat,'cheese'),dog:pick(DOGN,rs.dog,'none'),plant:pick(PLANTN,rs.plant,'leaf'),yrs:yrs(rs.yrs),up:+rs.up});
 function sync(){if(!LS('gh'))return Promise.resolve(false);if(syncing){again=true;return syncing}
  return syncing=(async()=>{try{
   const R=await remote(),d=R||{},ri=clean(d.items),rg=nums(d.gone),m=new Map(ri.map(i=>[i.id,i]));
@@ -2855,7 +2859,7 @@ function sync(){if(!LS('gh'))return Promise.resolve(false);if(syncing){again=tru
   const g=nums(rg);for(const k in gone)g[k]=Math.max(g[k]||0,gone[k]);
   const l=by([...m.values()].filter(i=>!(g[i.id]>=i.up)));
   const rs=d.set&&typeof d.set==='object'?d.set:{};let look=false;
-  if((+rs.up||0)>(+S.up||0)){S={mood:rs.mood==='modern'?'modern':'cozy',lamp:rs.lamp!==false,bk:rs.bk==='spine'?'spine':'face',lib:rs.lib==='spine'?'spine':'face',name:String(rs.name||'나만의 방').slice(0,20),cat:pick(CATN,rs.cat,'cheese'),dog:pick(DOGN,rs.dog,'none'),plant:pick(PLANTN,rs.plant,'leaf'),yrs:yrs(rs.yrs),up:+rs.up};LS('set',JSON.stringify(S));look=true}
+  if((+rs.up||0)>(+S.up||0)){S=pickS(rs);LS('set',JSON.stringify(S));look=true}
   const G=nums(g);if(!same(l,by(items))){put(l);look=true}gone=G;LS('gone',JSON.stringify(gone));
   if(!R||!same(l,by(ri))||!same(G,rg)||(+S.up||0)>(+rs.up||0)){const body=JSON.stringify({description:'나만의 방 기록 (앱이 자동으로 씁니다)',public:false,files:{[FILE]:{content:JSON.stringify({app:'myroom',items:l,gone:G,set:S})}}});
    const x=await gh(R?'/gists/'+LS('gist'):'/gists',{method:R?'PATCH':'POST',body});LS('gist',x.id)}
@@ -2894,13 +2898,34 @@ $('sbox').onclick=async e=>{const i=e.target.closest('button')?.id;
  if(i==='snow'){say('맞추는 중…');say(await sync()===true?'맞췄어요.':'맞추지 못했어요. 인터넷을 확인해 주세요.')}
  if(i==='soff'){LS('gh',null);LS('gist',null);LS('synced',null);showQ=false;drawS();say('이 기기의 연결을 끊었어요. 기록은 그대로 남아 있어요.')}};
 $('dsync').addEventListener('close',()=>{showQ=false;pend=null});
-function fromLink(){const m=location.hash.match(/^#link=(.+)$/);if(!m)return;history.replaceState(null,'',location.pathname);const o=uncode(m[1]);if(!o)return;pend=o;say('');document.querySelectorAll('dialog[open]').forEach(d=>d.close());pend=o;drawS();$('dsync').showModal()}
+const seeUrl=()=>location.origin+location.pathname+'?see='+LS('gist');
+function drawV(){$('vbox').innerHTML=!LS('gh')||!LS('gist')?`<p>구경 링크를 만들려면 먼저 <strong>핸드폰과 함께 쓰기</strong>를 연결해 주세요. 그 보관함의 기록을 보여 주는 링크예요.</p><div><button class="b p" id="vgo">핸드폰과 함께 쓰기 열기</button></div>`:
+`<p>이 링크를 받은 사람은 내 방을 <strong>보기만</strong> 할 수 있어요. 추가하거나 고치거나 지울 수 없어요.</p><div class="q"><input id="vurl" readonly aria-label="구경 링크" value="${esc(seeUrl())}"><button class="b p" id="vcp">복사</button></div><div class="row"><a class="b" href="${esc(seeUrl())}" target="_blank" rel="noopener">어떻게 보이는지 보기</a></div>
+<p class="sub">책, 음악, 영화와 함께 별점, 한줄평, 적어 둔 문장, 날짜까지 모두 보여요. 링크를 아는 사람은 누구나 열 수 있어요. 새 기록은 몇 분 안에 나타나요.</p><p class="sub">컴퓨터를 잘 아는 사람은 보관함의 예전 내용, 그러니까 지운 기록까지 찾아볼 수도 있어요. 아래 버튼을 누르면 예전 내용이 없는 새 링크가 생겨요.</p><div><button class="b" id="vnew">지금 링크 끊고 새로 만들기</button></div>`}
+const vsay=m=>$('vmsg').textContent=m;let vs=false;
+$('vopen').onclick=async()=>{$('ddeco').close();vs=false;vsay('');drawV();$('dshare').showModal();if(LS('gh')){await sync();if(!vs&&$('dshare').open)drawV()}};
+$('vbox').onclick=async e=>{const b=e.target.closest('button'),i=b?.id;
+ if(i==='vgo'){$('dshare').close();$('sopen').click()}
+ if(i==='vcp')try{await navigator.clipboard.writeText(seeUrl());vsay('복사했어요. 보여 주고 싶은 사람에게 붙여넣어 보내세요.')}catch{$('vurl').select();vsay('링크를 길게 눌러 복사해 주세요.')}
+ if(i==='vnew'){if(!vs){vs=true;b.textContent='정말 끊을까요? 한 번 더 누르면 예전 링크는 안 열려요';return}
+  b.disabled=true;vsay('새 링크를 만드는 중…');let ok=false;
+  if(await sync()===true)try{const x=await fetch('https://api.github.com/gists/'+LS('gist'),{method:'DELETE',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+LS('gh')}});if(x.ok||x.status===404){LS('gist',null);ok=await sync()===true}}catch{}
+  vs=false;drawV();vsay(ok?'새 링크를 만들었어요. 예전 링크는 이제 열리지 않아요.':'만들지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.')}};
+async function visit(){const bad=m=>{warn=m;loaded=true;route()};
+ if(!/^[0-9a-f]{16,64}$/i.test(SEE))return bad('구경 링크가 잘못됐어요. 링크를 다시 받아 주세요.');
+ const u=location.hostname.match(/^([\w-]+)\.github\.io$/)?.[1];let d=null,st=0;
+ if(u)try{const x=await fetch(`https://gist.githubusercontent.com/${u}/${SEE}/raw/${FILE}`);if(x.ok)d=await x.json()}catch{}
+ if(!d)try{const x=await fetch('https://api.github.com/gists/'+SEE,{headers:{Accept:'application/vnd.github+json'}});st=x.status;if(x.ok){const f=(await x.json()).files[FILE];d=JSON.parse(f.truncated?await(await fetch(f.raw_url)).text():f.content)}}catch{}
+ if(!d)return bad(st===404?'이 방은 이제 볼 수 없어요. 링크가 바뀌었을 수 있어요.':'방을 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.');
+ items=clean(d.items);S=pickS(d.set&&typeof d.set==='object'?d.set:{});loaded=true;route()}
+function fromLink(){if(SEE!==null)return;const m=location.hash.match(/^#link=(.+)$/);if(!m)return;history.replaceState(null,'',location.pathname);const o=uncode(m[1]);if(!o)return;pend=o;say('');document.querySelectorAll('dialog[open]').forEach(d=>d.close());pend=o;drawS();$('dsync').showModal()}
 addEventListener('hashchange',fromLink);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});addEventListener('online',()=>sync());setInterval(()=>{if(document.visibilityState==='visible')sync()},120000);
 
 /* 시작 */
+if(SEE!==null){route();visit()}else{
 try{read()}catch{warn='이 브라우저에서는 기록을 저장할 수 없어요. 시크릿 창이라면 일반 창에서 열어 주세요.'}
-loaded=true;route();fromLink();sync();try{navigator.storage?.persist?.()}catch{}
+loaded=true;route();fromLink();sync();try{navigator.storage?.persist?.()}catch{}}
 }
 </script>
 </body>
