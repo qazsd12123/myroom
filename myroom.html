@@ -2668,7 +2668,8 @@ const tmdb=(p,o,x={})=>{const k=K('tmdb'),v4=k.startsWith('eyJ');return get('htt
 const FIND={
 /* 애플은 아이폰의 음악 검색 요청을 음악 앱으로 넘겨 버려서, 아이폰은 MusicBrainz를 쓴다 */
 async music(q,signal){const main=IPHONE?FIND.brainz(q,signal):FIND.apple(q,signal).catch(e=>{if(e?.name==='AbortError')throw e;return FIND.brainz(q,signal)});
- const [a,b]=await Promise.allSettled([main,K('kakao')?FIND.tube(q,signal):[]]);if(signal.aborted)throw{name:'AbortError'};
+ const slow=new Promise((_,no)=>setTimeout(()=>no({}),8000));
+ const [a,b]=await Promise.allSettled([Promise.race([main,slow]),K('kakao')?FIND.tube(q,signal):[]]);if(signal.aborted)throw{name:'AbortError'};
  if(a.status==='rejected'&&!(b.value||[]).length)throw a.reason;return[...(a.value||[]),...(b.value||[])]},
 async tube(q,signal){const j=await get('https://dapi.kakao.com/v2/search/vclip?'+qs({query:q,size:15}),{signal,headers:{Authorization:'KakaoAK '+K('kakao')}}),seen={},o=[];
  for(const d of j.documents||[]){const u=yt(String(d.url||'').replace(/^http:/,'https:')),v=yid(u);if(!v||seen[v])continue;seen[v]=1;
