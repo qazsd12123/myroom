@@ -93,7 +93,7 @@ dialog{border:0;border-radius:16px;padding:0;width:min(680px,calc(100vw - 20px))
 .dl{padding:clamp(18px,4vw,30px);display:grid;gap:16px}.dl .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .f{display:grid;gap:5px;font-size:15px;font-weight:500}.f input,.f textarea,.f select,.q input,.find,.srt{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);font-size:16px;font-weight:400}.f textarea{min-height:84px;resize:vertical}.find{width:200px}.srt{width:auto}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.q{display:flex;gap:8px}.res{display:grid;gap:6px}.res button[data-n]{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-align:start;border:1.5px solid var(--line);border-radius:9px;background:none;padding:8px 10px;cursor:pointer;min-height:52px}.res button[data-n]:hover{border-color:var(--acc)}.res i{height:60px;border-radius:3px;background:var(--c);overflow:hidden}.res i img{width:100%;height:100%;object-fit:cover;display:block}#yt{position:fixed;right:14px;bottom:14px;z-index:8;width:min(340px,calc(100vw - 28px));background:var(--card);border-radius:12px;box-shadow:0 10px 40px #0007;overflow:hidden}#yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0}#yt .top{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px 14px;gap:8px}.key{padding:14px;border:1.5px solid var(--line);border-radius:12px;display:grid;gap:8px}.res .sub{display:block;font-size:14px}
+.q{display:flex;gap:8px}.res{display:grid;gap:6px}.res button[data-n]{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-align:start;border:1.5px solid var(--line);border-radius:9px;background:none;padding:8px 10px;cursor:pointer;min-height:52px}.res button[data-n]:hover{border-color:var(--acc)}.res i{height:60px;border-radius:3px;background:var(--c);overflow:hidden}.res i img{width:100%;height:100%;object-fit:cover;display:block}#yt{position:fixed;right:14px;bottom:14px;z-index:8;width:min(340px,calc(100vw - 28px));background:var(--card);border-radius:12px;box-shadow:0 10px 40px #0007;overflow:hidden}#yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0}#yt .top{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px 14px;gap:8px}.q.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.key{padding:14px;border:1.5px solid var(--line);border-radius:12px;display:grid;gap:8px}.res .sub{display:block;font-size:14px}
 .cv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border:2px dashed var(--line);border-radius:12px}.cv.over{border-color:var(--acc)}
 .rate{display:flex;align-items:center;gap:12px}.rate label{position:relative;font-size:0}.rate .st{font-size:36px}.rate input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;touch-action:none}.rate label:focus-within{outline:3px solid var(--acc);border-radius:6px}
 .hl{display:flex;gap:8px;align-items:start}.hl textarea{flex:1;min-height:60px;padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);font-size:16px;resize:vertical}
@@ -133,7 +133,7 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;max
 <dialog id="dform" aria-label="기록하기"><form class="dl" id="form" novalidate>
 <div class="top"><h3 id="ftitle">기록하기</h3><button type="button" class="b" data-close>닫기</button></div>
 <div class="row" id="ftype"></div>
-<div id="fsearch" class="res"><div class="q"><input id="fq" type="search" aria-label="작품 검색"><button type="button" class="b p" id="fgo">찾기</button></div><div class="key" id="key1" hidden><strong>책 표지를 자동으로 가져오려면</strong><p class="sub">카카오 REST API 키가 한 번 필요해요. 무료예요. <a href="https://developers.kakao.com" target="_blank" rel="noopener" style="color:inherit">developers.kakao.com</a>에서 앱을 만들고 REST API 키를 복사해 넣어 주세요. 키는 이 기기에만 저장돼요. 컴퓨터에서 복사한 연결 코드(MR1.…)를 넣어도 돼요.</p><div class="q"><input data-key="kakao" id="k1" autocomplete="off" spellcheck="false" aria-label="카카오 REST API 키"><button type="button" class="b" id="k1ok">연결</button></div></div><p class="sub" id="fst" role="status"></p><div class="res" id="fres"></div></div>
+<div id="fsearch" class="res"><div class="q" id="fqw"><input id="fq" type="search" aria-label="작품 검색" autocomplete="off"><input id="fqa" type="search" aria-label="가수" placeholder="가수" autocomplete="off" hidden><button type="button" class="b p" id="fgo">찾기</button></div><div class="key" id="key1" hidden><strong>책 표지를 자동으로 가져오려면</strong><p class="sub">카카오 REST API 키가 한 번 필요해요. 무료예요. <a href="https://developers.kakao.com" target="_blank" rel="noopener" style="color:inherit">developers.kakao.com</a>에서 앱을 만들고 REST API 키를 복사해 넣어 주세요. 키는 이 기기에만 저장돼요. 컴퓨터에서 복사한 연결 코드(MR1.…)를 넣어도 돼요.</p><div class="q"><input data-key="kakao" id="k1" autocomplete="off" spellcheck="false" aria-label="카카오 REST API 키"><button type="button" class="b" id="k1ok">연결</button></div></div><p class="sub" id="fst" role="status"></p><div class="res" id="fres"></div></div>
 <div class="g2"><label class="f">제목<input id="ft" autocomplete="off"></label><label class="f"><span id="lby">저자</span><input id="fb" autocomplete="off"></label></div>
 <div class="g2 keep"><label class="f"><span id="ldate">읽은 날</span><input id="fd" type="date"></label><label class="f">나온 해<input id="fy" inputmode="numeric" maxlength="4"></label></div>
 <div id="fmus" class="g2"><label class="f">종류<select id="fk"><option value="">원곡·앨범</option><option value="cover">커버곡</option><option value="live">라이브 영상</option></select></label><label class="f">유튜브 링크<input id="fl" type="url" placeholder="https://youtu.be/…"></label></div>
@@ -151,7 +151,7 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;max
 <div><button class="b p" id="sopen">핸드폰과 함께 쓰기</button></div>
 <label class="f">카카오 REST API 키 (책 표지)<input data-key="kakao" id="k2" autocomplete="off" spellcheck="false"></label>
 <label class="f">TMDB API 키 (선택, 영화 포스터를 더 크고 넓게 찾기)<input data-key="tmdb" id="k3" autocomplete="off" spellcheck="false"></label>
-<div class="res"><strong>기록 백업</strong><p class="sub">기록을 파일로 받아 두면 지워져도 되돌릴 수 있어요.</p><div class="row"><button class="b" id="bout">백업 파일 받기</button><button class="b" id="bin">백업 불러오기</button><input type="file" id="binf" accept=".json,application/json" hidden></div></div></div></dialog>
+<div class="res"><strong>새 버전</strong><p class="sub">고친 내용이 안 보이면 눌러 주세요. 기록은 그대로 있어요. 지금 버전: 12월 24일 12시</p><div><button class="b" id="fresh">새 버전으로 다시 열기</button></div><strong>기록 백업</strong><p class="sub">기록을 파일로 받아 두면 지워져도 되돌릴 수 있어요.</p><div class="row"><button class="b" id="bout">백업 파일 받기</button><button class="b" id="bin">백업 불러오기</button><input type="file" id="binf" accept=".json,application/json" hidden></div></div></div></dialog>
 <dialog id="dplay" aria-label="음악 틀기"><div class="dl"><div class="top"><h3>음악 틀기</h3><button class="b" data-close>닫기</button></div>
 <strong>방 소리</strong><div class="row" id="amb"></div>
 <strong>내 음악 파일</strong><p class="sub">MP3 같은 음악 파일을 넣어 두면 이 브라우저에서 계속 틀 수 있어요.</p>
@@ -2467,7 +2467,7 @@ var qrcode = function() {
 const $=i=>document.getElementById(i),root=document.documentElement;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={book:{room:'서재',hash:'library',n:'책',u:'권',by:'저자',date:'읽은 날',hl:'기억하고 싶은 문장',cv:'책 표지',ph:'책 제목이나 저자',add:'책 꽂기'},
-music:{room:'음악 감상실',hash:'music',n:'음악',u:'곡',by:'가수',date:'들은 날',hl:'기억하고 싶은 가사',cv:'앨범 커버',ph:'곡이나 앨범, 가수',add:'음악 걸기'},
+music:{room:'음악 감상실',hash:'music',n:'음악',u:'곡',by:'가수',date:'들은 날',hl:'기억하고 싶은 가사',cv:'앨범 커버',ph:'노래 제목',add:'음악 걸기'},
 film:{room:'영화관',hash:'cinema',n:'영화',u:'편',by:'감독',date:'본 날',hl:'기억하고 싶은 대사',cv:'포스터',ph:'영화 제목이나 감독',add:'영화 걸기'}};
 const types=Object.keys(T),now=new Date(),Y=now.getFullYear(),pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -2615,6 +2615,7 @@ const clean=l=>(Array.isArray(l)?l:[]).filter(i=>i&&T[i.type]&&i.title&&i.id).ma
 const read=()=>{items=clean(JSON.parse(localStorage['myroom-items']||'[]'))};
 addEventListener('storage',e=>{if(e.key==='myroom-items'){try{read();render()}catch{}}});
 $('bout').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'myroom',items},null,1)],{type:'application/json'}));a.download='my-room-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('fresh').onclick=async()=>{toast('새로 받는 중…');try{await fetch(location.pathname,{cache:'reload'})}catch{}location.reload()};
 $('bin').onclick=()=>$('binf').click();
 $('binf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const l=clean(JSON.parse(await f.text()).items);if(!l.length)throw 0;const m=new Map(items.map(i=>[i.id,i]));l.forEach(i=>m.set(i.id,{...i,up:Date.now()}));keep([...m.values()]);isDemo=false;$('ddeco').close();render();toast(l.length+'개 기록을 불러왔어요.')}catch{toast('이 파일은 불러올 수 없어요.')}};
 
@@ -2631,10 +2632,10 @@ let D=null;
 const fields={ft:'title',fb:'by',fd:'date',fy:'year',fl:'link',fk:'kind',fo:'line'};
 function openForm(type,it){if(isDemo){isDemo=false;render()}
  D=it?{...it,quotes:[...(it.quotes||[]),...((it.quotes||[]).length?[]:[''])],blob:null}:{type,title:'',by:'',date:year&&year!==Y&&!taste?year+'-01-01':today(),year:'',link:'',kind:'',line:'',rating:0,quotes:[''],face:false,color:'',cover:'',blob:null};
- $('fres').innerHTML='';$('fst').textContent='';$('fq').value='';fill();$('dform').showModal()}
+ $('fres').innerHTML='';$('fst').textContent='';$('fq').value=$('fqa').value='';fill();$('dform').showModal()}
 function fill(){const t=T[D.type];$('ftitle').textContent=D.id?'기록 고치기':'기록하기';
  $('ftype').innerHTML=types.map(k=>`<button type="button" class="b" data-t="${k}" aria-pressed="${k===D.type}">${T[k].n}</button>`).join('');
- $('fsearch').hidden=false;keyBox();$('fq').placeholder=t.ph;$('lby').textContent=t.by;$('ldate').textContent=t.date;$('lhl').textContent=t.hl;$('cvt').textContent=t.cv;$('fmus').hidden=D.type!=='music';$('ffacew').hidden=D.type!=='book';
+ $('fsearch').hidden=false;keyBox();$('fq').placeholder=t.ph;$('fq').setAttribute('aria-label',D.type==='music'?'노래 제목':'작품 검색');$('fqa').hidden=D.type!=='music';$('fqw').classList.toggle('duo',D.type==='music');$('lby').textContent=t.by;$('ldate').textContent=t.date;$('lhl').textContent=t.hl;$('cvt').textContent=t.cv;$('fmus').hidden=D.type!=='music';$('ffacew').hidden=D.type!=='book';
  for(const k in fields)$(k).value=D[fields[k]]??'';$('fface').checked=!!D.face;$('fr').value=D.rating||0;rate();hls();prev();$('ferr').textContent='';$('fsave').disabled=false}
 const rate=()=>{$('rs').firstChild.style.width=(D.rating||0)*20+'%';$('rn').textContent=D.rating?D.rating+'점':'별을 눌러 주세요'};
 const hls=()=>$('hls').innerHTML=D.quotes.map((q,i)=>`<div class="hl"><textarea data-h="${i}" aria-label="${T[D.type].hl} ${i+1}">${esc(q)}</textarea><button type="button" class="b" data-hx="${i}">빼기</button></div>`).join('');
@@ -2663,31 +2664,42 @@ const K=k=>{try{return(localStorage['myroom-key-'+k]||'').trim()}catch{return''}
 const get=async(u,o={})=>{const x=await fetch(u,{...o,referrerPolicy:'strict-origin-when-cross-origin'});if(!x.ok)throw{status:x.status};return x.json()};
 const qs=o=>new URLSearchParams(o).toString(),trim=u=>String(u||'').split('?utm_')[0];
 let jn=0;const jsonp=(u,sig)=>new Promise((yes,no)=>{const n='mr_cb'+(++jn),e=document.createElement('script');const end=()=>{clearTimeout(t);e.remove();window[n]=()=>{};sig.removeEventListener('abort',ab)};const ab=()=>{end();no({name:'AbortError'})};const t=setTimeout(()=>{end();no({})},12000);window[n]=d=>{end();yes(d)};e.onerror=()=>{end();no({})};sig.addEventListener('abort',ab);e.src=u+'&callback='+n;document.head.append(e)});
+const n=x=>String(x||'').toLowerCase().replace(/[\s()\[\]'’′"“”.,\-–_]/g,'');
+const best=(l,q,who)=>{const Q=n(q),W=n(who),a=i=>W&&(n(i.by).includes(W)||n(i.b2).includes(W)),t=i=>!Q?0:[i.title,i.t2].some(x=>n(x)===Q)?3:[i.title,i.t2].some(x=>n(x).startsWith(Q))?2:[i.title,i.t2].some(x=>n(x).includes(Q))?1:0;
+ const m=l.filter(a),u=m.length?m:l;return u.map((i,k)=>[i,t(i),k]).sort((x,y)=>y[1]-x[1]||x[2]-y[2]).map(x=>x[0])};
 const IPHONE=/iPhone|iPod/.test(navigator.userAgent),nap=ms=>new Promise(r=>setTimeout(r,ms));
 const tmdb=(p,o,x={})=>{const k=K('tmdb'),v4=k.startsWith('eyJ');return get('https://api.themoviedb.org/3'+p+'?'+qs(v4?o:{...o,api_key:k}),v4?{...x,headers:{Authorization:'Bearer '+k}}:x)};
 const FIND={
 /* 애플은 아이폰의 음악 검색 요청을 음악 앱으로 넘겨 버려서, 아이폰은 MusicBrainz를 쓴다 */
-async music(q,signal){const main=IPHONE?FIND.brainz(q,signal):FIND.apple(q,signal).catch(e=>{if(e?.name==='AbortError')throw e;return FIND.brainz(q,signal)});
- const slow=new Promise((_,no)=>setTimeout(()=>no({}),8000));
- const [a,b]=await Promise.allSettled([Promise.race([main,slow]),K('kakao')?FIND.tube(q,signal):[]]);if(signal.aborted)throw{name:'AbortError'};
+async music(q,signal,who=''){const main=IPHONE?FIND.brainz(q,signal,who):FIND.apple(q,signal,who).catch(e=>{if(e?.name==='AbortError')throw e;return FIND.brainz(q,signal,who)});
+ const slow=new Promise((_,no)=>setTimeout(()=>no({}),12000));
+ const [a,b]=await Promise.allSettled([Promise.race([main,slow]),K('kakao')?FIND.tube([who,q].filter(Boolean).join(' '),signal):[]]);if(signal.aborted)throw{name:'AbortError'};
  if(a.status==='rejected'&&!(b.value||[]).length)throw a.reason;return[...(a.value||[]),...(b.value||[])]},
 async tube(q,signal){const j=await get('https://dapi.kakao.com/v2/search/vclip?'+qs({query:q,size:15}),{signal,headers:{Authorization:'KakaoAK '+K('kakao')}}),seen={},o=[];
  for(const d of j.documents||[]){const u=yt(String(d.url||'').replace(/^http:/,'https:')),v=yid(u);if(!v||seen[v])continue;seen[v]=1;
   const t=new DOMParser().parseFromString(String(d.title||''),'text/html').body.textContent.trim();
   o.push({title:t.replace(/^\s*[\[(](?:official\s*)?(?:mv|m\/v|audio|teaser)[\])]\s*/i,'')||t,by:d.author||'',year:(d.datetime||'').slice(0,4),note:'유튜브',cover:`https://i.ytimg.com/vi/${v}/hqdefault.jpg`,alt:'',link:'https://youtu.be/'+v,kind:/cover|커버/i.test(t)?'cover':/live|라이브/i.test(t)?'live':''});if(o.length>5)break}
  return o},
-async brainz(q,signal){let j;for(let i=0;;i++){try{j=await get('https://musicbrainz.org/ws/2/recording?'+qs({fmt:'json',limit:25,query:q.replace(/[+\-&|!(){}\[\]^"~*?:\\\/]/g,' ')}),{signal});break}catch(e){if(e?.name==='AbortError'||i>4||(e?.status&&e.status!==503&&e.status!==429))throw e;await nap(1000);if(signal.aborted)throw{name:'AbortError'}}}
- const n=x=>String(x||'').toLowerCase().replace(/\s+/g,''),Q=n(q),seen={},L=[];
- for(const x of j.recordings||[]){if(x.score<60)continue;const ac=x['artist-credit']||[],al=ac.flatMap(a=>[a.name,a.artist?.name,...(a.artist?.aliases||[]).map(z=>z.name)]),ko=ac.map(a=>/[가-힣]/.test(a.name)?a.name:(/[가-힣]/.test(q)&&(a.artist?.aliases||[]).map(z=>z.name).find(z=>/[가-힣]/.test(z)&&Q.includes(n(z))))||a.name),by=ko.join(', '),k=n(x.title)+'|'+n(by);
-  const rg=(x.releases||[]).find(z=>z['release-group']?.id),g=rg?.['release-group']?.id;if(seen[k]){if(!seen[k].cover&&g)seen[k].cover=`https://coverartarchive.org/release-group/${g}/front-500`;continue}
-  const hit=al.some(z=>n(z).length>1&&Q.includes(n(z)));L.push(seen[k]={title:x.title,by,year:(x['first-release-date']||'').slice(0,4),note:rg?.title||'',cover:g?`https://coverartarchive.org/release-group/${g}/front-500`:'',alt:g?`https://coverartarchive.org/release-group/${g}/front-250`:'',w:(hit?200:0)+(Q.includes(n(x.title))?50:0)+x.score+(g?5:0)})}
- return L.sort((a,b)=>b.w-a.w).slice(0,8)},
+async brainz(q,signal,who=''){const W='https://musicbrainz.org/ws/2/',lu=x=>x.replace(/[+\-&|!(){}\[\]^"~*?:\\\/]/g,' ').trim();
+ const mb=async u=>{for(let i=0;;i++){try{return await get(W+u,{signal})}catch(e){if(e?.name==='AbortError'||i>5||(e?.status&&e.status!==503&&e.status!==429))throw e;await nap(1000);if(signal.aborted)throw{name:'AbortError'}}}};
+ const rec=x=>mb('recording?'+qs({fmt:'json',limit:q?25:60,query:x}));
+ let j=null,A=null;
+ if(who){A=(await mb('artist?'+qs({fmt:'json',limit:3,query:`"${lu(who)}"`}))).artists?.find(a=>a.score>=90);if(A){j=await rec(`arid:${A.id}`+(q?` AND recording:(${lu(q)})`:''))}}
+ if(!j?.recordings?.length&&q)j=await rec(lu([q,who].filter(Boolean).join(' ')));
+ const T0=n(q+who),seen={},L=[];
+ for(const x of j?.recordings||[]){if(x.score<50)continue;const ac=x['artist-credit']||[],al=ac.flatMap(a=>[a.name,a.artist?.name,...(a.artist?.aliases||[]).map(z=>z.name)]).filter(Boolean),mine=A&&ac.some(a=>a.artist?.id===A.id),kor=/[가-힣]/;
+  const by=ac.map(a=>A&&a.artist?.id===A.id&&kor.test(who)?who:kor.test(a.name)?a.name:(a.artist?.aliases||[]).map(z=>z.name).find(z=>kor.test(z)&&T0.includes(n(z)))||a.name).join(', '),k=n(x.title)+'|'+n(by);
+  const rg=(x.releases||[]).find(z=>z['release-group']?.id),g=rg?.['release-group']?.id,C=v=>g?`https://coverartarchive.org/release-group/${g}/front-${v}`:'';
+  if(seen[k]){if(!seen[k].cover&&g)Object.assign(seen[k],{cover:C(500),alt:C(250)});continue}
+  L.push(seen[k]={title:x.title,by,year:(x['first-release-date']||'').slice(0,4),note:rg?.title||'',cover:C(500),alt:C(250),b2:(mine?who+' ':'')+al.join(' '),hit:al.some(z=>n(z).length>1&&T0.includes(n(z)))})}
+ return(who?best(L,q,who):L.sort((a,b)=>b.hit-a.hit)).slice(0,10)},
 async book(q,signal){const j=await get('https://dapi.kakao.com/v3/search/book?'+qs({query:q,size:10}),{signal,headers:{Authorization:'KakaoAK '+K('kakao')}});
  return j.documents.map(d=>{let big='';try{big=new URL(d.thumbnail).searchParams.get('fname')||''}catch{}return{title:d.title,by:(d.authors||[]).join(', '),year:(d.datetime||'').slice(0,4),note:d.publisher,cover:ok(big.replace(/^http:/,'https:'))||ok(d.thumbnail),alt:ok(d.thumbnail)}})},
-async apple(q,signal){const I='https://itunes.apple.com/',j=await jsonp(I+'search?'+qs({term:q,country:'US',media:'music',entity:'song',limit:12}),signal);
+async apple(q,signal,who=''){const I='https://itunes.apple.com/',j=await jsonp(I+'search?'+qs({term:[who,q].filter(Boolean).join(' '),country:'US',media:'music',entity:'song',limit:who?30:12,...(who&&!q?{attribute:'artistTerm'}:{})}),signal);
  const L=(j.results||[]).filter(d=>d.trackName),k={};
  if(L.length)try{const r=await jsonp(I+'lookup?'+qs({id:L.map(d=>d.trackId).join(','),country:'KR'}),signal);for(const d of r.results||[])k[d.trackId]=d}catch(e){if(e?.name==='AbortError')throw e}
- return L.map(d=>({title:k[d.trackId]?.trackName||d.trackName,by:k[d.trackId]?.artistName||d.artistName,year:(d.releaseDate||'').slice(0,4),note:d.collectionName,cover:ok((d.artworkUrl100||'').replace(/\d+x\d+bb/,'600x600bb')),alt:ok(d.artworkUrl100)}))},
+ const o=L.map(d=>({title:k[d.trackId]?.trackName||d.trackName,by:k[d.trackId]?.artistName||d.artistName,year:(d.releaseDate||'').slice(0,4),note:d.collectionName,cover:ok((d.artworkUrl100||'').replace(/\d+x\d+bb/,'600x600bb')),alt:ok(d.artworkUrl100),t2:d.trackName,b2:d.artistName}));
+ return best(o,q,who).slice(0,12)},
 async film(q,signal){const key=K('tmdb');
  if(key)try{const j=await tmdb('/search/movie',{language:'ko-KR',query:q},{signal});if(j.results?.length)return j.results.slice(0,8).map(d=>({title:d.title,by:'',year:(d.release_date||'').slice(0,4),note:d.original_title!==d.title?d.original_title:'',cover:d.poster_path?'https://image.tmdb.org/t/p/w500'+d.poster_path:'',tmdb:d.id}))}catch(e){if(e?.name==='AbortError')throw e}
  const W=l=>`https://${l}.wikipedia.org/w/api.php?`;
@@ -2703,19 +2715,19 @@ async function director(i){
  const l=await get(U+qs({action:'wbgetentities',format:'json',origin:'*',ids:ids.join('|'),props:'labels',languages:'ko|en'}));return ids.map(k=>l.entities[k]?.labels?.ko?.value||l.entities[k]?.labels?.en?.value).filter(Boolean).join(', ')}
 const tint=u=>new Promise(r=>{const m=new Image();m.crossOrigin='anonymous';m.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.drawImage(m,0,0,8,8);const p=x.getImageData(0,0,8,8).data;let b=0,s=-1;for(let i=0;i<256;i+=4){const v=Math.max(p[i],p[i+1],p[i+2])-Math.min(p[i],p[i+1],p[i+2]);if(v>s){s=v;b=i}}r('#'+[0,1,2].map(i=>p[b+i].toString(16).padStart(2,'0')).join(''))}catch{r('')}};m.onerror=()=>r('');m.src=u});
 const keyBox=()=>{$('key1').hidden=!(D&&D.type==='book'&&!K('kakao'))};
-async function search(){const q=$('fq').value.trim();ctl?.abort();keyBox();if(!q){$('fres').innerHTML='';$('fst').textContent='';return}
+async function search(){const q=$('fq').value.trim(),who=D.type==='music'?$('fqa').value.trim():'';ctl?.abort();keyBox();if(!q&&!who){$('fres').innerHTML='';$('fst').textContent='';return}
  const type=D.type;if(type==='book'&&!K('kakao')){$('fst').textContent='';return}
  const c=ctl=new AbortController();$('fst').textContent='찾고 있어요…';
- try{const l=await FIND[type](q,c.signal);if(ctl!==c||!D||D.type!==type)return;found=l;
- $('fst').textContent=l.length?'고르면 표지까지 채워져요.':'찾지 못했어요. 다르게 찾아보거나 아래에 직접 적어 주세요.';
+ try{const l=await FIND[type](q,c.signal,who);if(ctl!==c||!D||D.type!==type)return;found=l;
+ $('fst').textContent=l.length?'고르면 표지까지 채워져요.':type==='music'&&!who?'찾지 못했어요. 가수도 함께 적어 보세요.':'찾지 못했어요. 다르게 찾아보거나 아래에 직접 적어 주세요.';
  $('fres').innerHTML=l.map((i,n)=>`<button type="button" data-n="${n}"><i style="--c:${col(i)}">${i.cover?`<img src="${esc(i.alt||i.cover)}" alt="" onerror="this.remove()">`:''}</i><span>${esc(i.title)}<span class="sub">${esc([i.by,i.year,i.note].filter(Boolean).join(', '))}</span></span></button>`).join('')}
  catch(e){if(e?.name==='AbortError'||ctl!==c)return;$('fres').innerHTML='';$('fst').textContent=[401,403].includes(e?.status)?'키가 맞지 않아요. 꾸미기에서 키를 다시 확인해 주세요.':e?.status===429?'오늘 검색을 너무 많이 했어요. 나중에 다시 해 주세요.':'검색하지 못했어요. 인터넷 연결을 확인하고 다시 찾아 주세요.'}}
-let sq;$('fq').oninput=()=>{clearTimeout(sq);sq=setTimeout(search,D?.type==='music'&&IPHONE?900:450)};
+let sq;$('fq').oninput=$('fqa').oninput=()=>{clearTimeout(sq);sq=setTimeout(search,D?.type==='music'&&IPHONE?900:450)};
 const saveKey=(e,say)=>{let v=e.value.replace(/\s+/g,'');if(e.dataset.key==='kakao')v=uncode(v)?.k||v;try{localStorage['myroom-key-'+e.dataset.key]=v;if(say)toast(v?'키를 저장했어요.':'키를 비웠어요.');return v}catch{toast('이 브라우저에는 저장할 수 없어요.')}};
 document.querySelectorAll('[data-key]').forEach(e=>{e.setAttribute('autocapitalize','off');e.setAttribute('autocorrect','off');e.oninput=()=>saveKey(e);e.onchange=()=>saveKey(e,true)});
 $('k1ok').onclick=()=>{if(!saveKey($('k1'),true)){$('k1').focus();return}$('k1').blur();keyBox();$('fst').textContent='연결했어요. 위 칸에서 책을 찾아보세요.';if($('fq').value)search()};
 $('deco').addEventListener('click',()=>{$('k2').value=K('kakao');$('k3').value=K('tmdb')});
-$('fgo').onclick=search;$('fq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(sq);search()}};
+$('fgo').onclick=search;$('fq').onkeydown=$('fqa').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(sq);search()}};
 $('fres').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const i=found[+b.dataset.n],d=D;d.title=i.title;d.by=i.by||'';d.year=i.year||'';d.blob=null;d.prev='';d.cover=i.cover;d.color='';if(d.type==='music'){d.link=i.link||'';d.kind=i.kind||''}fill();$('fres').innerHTML='';$('fst').textContent=i.cover?'표지까지 채웠어요. 별점과 한줄평을 남겨 보세요.':'채웠어요. 이 작품은 표지를 찾지 못해 색 표지로 두었어요.';
  if(i.cover){tint(i.cover).then(async c=>{if(!c&&i.alt&&i.alt!==i.cover){const m=new Image();m.onerror=()=>{if(D===d&&d.cover===i.cover){d.cover=i.alt;prev()}};m.src=i.cover;c=await tint(i.alt)}if(D===d&&c){d.color=c;prev()}})}
  if(d.type==='film')director(i).then(n=>{if(n&&D===d&&!d.by){d.by=n;$('fb').value=n;prev()}}).catch(()=>{})};
