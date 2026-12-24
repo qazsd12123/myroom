@@ -208,7 +208,7 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;max
 <div><button class="b p" id="sopen">핸드폰과 함께 쓰기</button></div>
 <label class="f">카카오 REST API 키 (책 표지)<input data-key="kakao" id="k2" autocomplete="off" spellcheck="false"></label>
 <label class="f">TMDB API 키 (선택, 영화 포스터를 더 크고 넓게 찾기)<input data-key="tmdb" id="k3" autocomplete="off" spellcheck="false"></label>
-<div class="res"><strong>새 버전</strong><p class="sub">고친 내용이 안 보이면 눌러 주세요. 기록은 그대로 있어요. 지금 버전: 12월 24일 영화관</p><div><button class="b" id="fresh">새 버전으로 다시 열기</button></div><strong>기록 백업</strong><p class="sub">기록을 파일로 받아 두면 지워져도 되돌릴 수 있어요.</p><div class="row"><button class="b" id="bout">백업 파일 받기</button><button class="b" id="bin">백업 불러오기</button><input type="file" id="binf" accept=".json,application/json" hidden></div></div></div></dialog>
+<div class="res"><strong>새 버전</strong><p class="sub">고친 내용이 안 보이면 눌러 주세요. 기록은 그대로 있어요. 지금 버전: 12월 24일 전시</p><div><button class="b" id="fresh">새 버전으로 다시 열기</button></div><strong>기록 백업</strong><p class="sub">기록을 파일로 받아 두면 지워져도 되돌릴 수 있어요.</p><div class="row"><button class="b" id="bout">백업 파일 받기</button><button class="b" id="bin">백업 불러오기</button><input type="file" id="binf" accept=".json,application/json" hidden></div></div></div></dialog>
 <dialog id="dyear" aria-label="방 만들기"><form class="dl" id="yform" novalidate><div class="top"><h3>방 만들기</h3><button type="button" class="b" data-close>닫기</button></div>
 <p class="sub">예전에 읽고 듣고 본 것을 모아 둘 연도를 골라 주세요.</p><div class="row" id="ypk"></div>
 <label class="f">다른 해<input id="yin" inputmode="numeric" maxlength="4" placeholder="예: 2015" autocomplete="off"></label>
@@ -2541,7 +2541,7 @@ const demo=[
 ].map((a,i)=>({id:'demo'+i,type:a[0],title:a[1],by:a[2],year:a[3],date:a[4],rating:a[5],color:a[6],face:!!a[7],line:'한줄평이 들어가는 자리',quotes:i%3?[]:[EX]}));
 
 let items=[],loaded=false,isDemo=false,taste=false,year=Y,tyear=0,sort='date',find='',room='room',playing='';
-let S={mood:'cozy',lamp:true,shelf:'spine',lib:'face',name:'나만의 방',cat:'cheese',dog:'none',plant:'leaf'};
+let S={mood:'cozy',lamp:true,bk:'face',lib:'face',name:'나만의 방',cat:'cheese',dog:'none',plant:'leaf'};
 try{Object.assign(S,JSON.parse(localStorage['myroom-set']||'{}'))}catch{}
 const src=()=>isDemo?demo:items;
 const pool=t=>src().filter(i=>(!t||i.type===t)&&(taste?i.rating>=4&&(!tyear||yearOf(i)===tyear):!year||yearOf(i)===year)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.at||0)-(a.at||0));
@@ -2569,7 +2569,7 @@ const petArt=(k,on)=>({cheese:()=>`<g class="animal cute${on?' awake':''}" role=
 function scene(){
  const P=PH.matches,FS=P?17:14;const B=pool('book'),M=pool('music'),F=pool('film'),on=S.lamp,mod=S.mood==='modern';let s='';
  let bk='',x=66,r=0;const face=B.filter(b=>b.face).slice(0,4),sp=B.filter(b=>!face.includes(b));
- if(S.shelf==='face')B.slice(0,16).forEach((b,i)=>{bk+=pic(b,71+i%4*73,[88,188,288,392][i>>2],58,84)});
+ if(S.bk!=='spine')B.slice(0,16).forEach((b,i)=>{bk+=pic(b,71+i%4*73,[88,188,288,392][i>>2],58,84)});
  else{for(const b of sp){const h=hash(b.title),ht=72+h%16,{f,L}=fitT(b.title,ht-10,P?[[1,17,14],[2,15,12],[3,12,10],[4,10,6]]:[[1,14,11.5],[2,12,9.5],[3,10,8],[4,8,5]]),w=Math.max((P?24:20)+h%9,Math.ceil(L.length*f*1.12+7)),base=[172,272,372];if(x+w>354){x=66;if(++r>2)break}const yy=base[r]-ht,c=col(b);
   bk+=`<g data-id="${esc(b.id)}"><title>${esc(b.title)}</title><rect x="${x}" y="${yy}" width="${w}" height="${ht}" rx="1.5" fill="${c}"/><rect x="${x}" y="${yy}" width="4" height="${ht}" fill="#fff" opacity=".18"/><rect x="${x+w-4}" y="${yy}" width="4" height="${ht}" fill="#000" opacity=".18"/>${L.map((l,k)=>`<text transform="translate(${x+w/2+((L.length-1)/2-k)*f*1.12-f*.36} ${yy+6}) rotate(90)" font-size="${f}" fill="${ton(c)}">${esc(l)}</text>`).join('')}</g>`;x+=w+1}
  face.forEach((b,i)=>bk+=pic(b,70+i*71,392,56,80))}
@@ -2663,7 +2663,7 @@ function openYear(){const h=years();$('ypk').innerHTML=Array.from({length:10},(_
 function makeYear(y){if(!(y>=1900&&y<=Y)){$('yerr').textContent=`1900년부터 ${Y}년 사이로 적어 주세요.`;$('yin').focus();return}
  const had=years().includes(y);if(!had)setS({yrs:yrs([...(S.yrs||[]),y])});taste=false;year=y;$('dyear').close();if(room==='years')location.hash='room';render();toast(had?y+'년 방이 이미 있어서 열었어요.':y+'년 방을 만들었어요. 이제 기록을 넣어 보세요.')}
 $('ypk').onclick=e=>{const b=e.target.closest('[data-ny]');if(b)makeYear(+b.dataset.ny)};$('yform').onsubmit=e=>{e.preventDefault();makeYear(+$('yin').value.trim())};
-const drawB=()=>$('pk-shelf').innerHTML=[['spine','책등으로 꽂기'],['face','표지로 전시']].map(([v,n])=>`<button class="b" data-shelf="${v}" aria-pressed="${S.shelf===v}">${n}</button>`).join('');
+const drawB=()=>$('pk-shelf').innerHTML=[['face','표지로 전시'],['spine','책등으로 꽂기']].map(([v,n])=>`<button class="b" data-shelf="${v}" aria-pressed="${S.bk===v}">${n}</button>`).join('');
 $('deco').onclick=()=>{drawB();drawM();drawP();$('rname').value=S.name;$('ddeco').showModal()};
 $('moods').onclick=e=>{const b=e.target.closest('[data-mood]');if(b){setS({mood:b.dataset.mood});drawM();render()}};
 $('rname').oninput=e=>{setS({name:e.target.value.trim()});theme()};
@@ -2678,7 +2678,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest?.(s);let b;
  if((b=q('[data-add]'))){openForm(b.dataset.add);return}
  if(q('[data-demo]')){isDemo=true;render();return}
  if((b=q('[data-lib]'))){setS({lib:b.dataset.lib});render();return}
- if((b=q('[data-shelf]'))){setS({shelf:b.dataset.shelf});drawB();render();return}
+ if((b=q('[data-shelf]'))){setS({bk:b.dataset.shelf});drawB();render();return}
  if(q('[data-mk]')){openYear();return}
  if((b=q('[data-rmy]'))){const y=+b.dataset.rmy;setS({yrs:yrs(S.yrs).filter(k=>k!==y)});if(year===y)year=Y;if(tyear===y)tyear=0;render();toast(y+'년 방을 지웠어요.');return}
  if((b=q('[data-go]'))){taste?tyear=+b.dataset.go:year=+b.dataset.go;location.hash='room'}});
@@ -2855,7 +2855,7 @@ function sync(){if(!LS('gh'))return Promise.resolve(false);if(syncing){again=tru
   const g=nums(rg);for(const k in gone)g[k]=Math.max(g[k]||0,gone[k]);
   const l=by([...m.values()].filter(i=>!(g[i.id]>=i.up)));
   const rs=d.set&&typeof d.set==='object'?d.set:{};let look=false;
-  if((+rs.up||0)>(+S.up||0)){S={mood:rs.mood==='modern'?'modern':'cozy',lamp:rs.lamp!==false,shelf:rs.shelf==='face'?'face':'spine',lib:rs.lib==='spine'?'spine':'face',name:String(rs.name||'나만의 방').slice(0,20),cat:pick(CATN,rs.cat,'cheese'),dog:pick(DOGN,rs.dog,'none'),plant:pick(PLANTN,rs.plant,'leaf'),yrs:yrs(rs.yrs),up:+rs.up};LS('set',JSON.stringify(S));look=true}
+  if((+rs.up||0)>(+S.up||0)){S={mood:rs.mood==='modern'?'modern':'cozy',lamp:rs.lamp!==false,bk:rs.bk==='spine'?'spine':'face',lib:rs.lib==='spine'?'spine':'face',name:String(rs.name||'나만의 방').slice(0,20),cat:pick(CATN,rs.cat,'cheese'),dog:pick(DOGN,rs.dog,'none'),plant:pick(PLANTN,rs.plant,'leaf'),yrs:yrs(rs.yrs),up:+rs.up};LS('set',JSON.stringify(S));look=true}
   const G=nums(g);if(!same(l,by(items))){put(l);look=true}gone=G;LS('gone',JSON.stringify(gone));
   if(!R||!same(l,by(ri))||!same(G,rg)||(+S.up||0)>(+rs.up||0)){const body=JSON.stringify({description:'나만의 방 기록 (앱이 자동으로 씁니다)',public:false,files:{[FILE]:{content:JSON.stringify({app:'myroom',items:l,gone:G,set:S})}}});
    const x=await gh(R?'/gists/'+LS('gist'):'/gists',{method:R?'PATCH':'POST',body});LS('gist',x.id)}
